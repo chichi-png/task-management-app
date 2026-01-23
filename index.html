@@ -3707,20 +3707,12 @@
           };
 
           state.cards = [
-            { id: 1, title: 'Set up project structure', tag: 'feature', priority: 'high', status: 'done' },
-            { id: 2, title: 'Design dark mode color palette', tag: 'feature', priority: 'medium', status: 'done' },
-            { id: 3, title: 'Implement drag and drop', tag: 'feature', priority: 'high', dueDate: addDays(1), status: 'progress' },
-            { id: 4, title: 'Add localStorage persistence', tag: 'feature', priority: 'medium', dueDate: addDays(3), status: 'progress' },
-            { id: 5, title: 'Fix card overflow on mobile', tag: 'bug', priority: 'high', dueDate: addDays(-1), status: 'todo' },
-            { id: 6, title: 'Write documentation', tag: 'docs', priority: 'low', dueDate: addDays(7), status: 'todo' },
-            { id: 7, title: 'Refactor state management', tag: 'refactor', priority: 'low', status: 'todo' }
+            { id: 1, title: 'Drag me around, I dare you', tag: 'feature', priority: 'low', status: 'todo' },
+            { id: 2, title: 'Pretending to be productive', tag: 'refactor', priority: 'medium', status: 'progress' },
+            { id: 3, title: 'Downloaded this app', tag: 'feature', priority: 'high', status: 'done' }
           ];
-          state.tasks = [
-            { id: 1, text: 'Review pull requests', completed: false },
-            { id: 2, text: 'Update dependencies', completed: true },
-            { id: 3, text: 'Fix linter warnings', completed: false }
-          ];
-          state.notes = '<b>Project Notes</b>\n\nRemember to:\n- <mark>test on mobile</mark>\n- check <i>accessibility</i>\n- <u>optimize bundle size</u>';
+          state.tasks = [];
+          state.notes = '';
         }
       } catch (e) {
         console.error('Failed to load state:', e);
