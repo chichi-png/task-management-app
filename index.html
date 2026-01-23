@@ -3707,12 +3707,19 @@
           };
 
           state.cards = [
-            { id: 1, title: 'Drag me around, I dare you', tag: 'feature', priority: 'low', status: 'todo' },
-            { id: 2, title: 'Pretending to be productive', tag: 'refactor', priority: 'medium', status: 'progress' },
-            { id: 3, title: 'Downloaded this app', tag: 'feature', priority: 'high', status: 'done' }
+            { id: 1, title: 'Finally organize my life', tag: 'feature', priority: 'high', status: 'todo' },
+            { id: 2, title: 'Stop procrastinating (tomorrow)', tag: 'bug', priority: 'low', status: 'todo' },
+            { id: 3, title: 'Figuring out what to do', tag: 'refactor', priority: 'medium', status: 'progress' },
+            { id: 4, title: 'Making coffee look productive', tag: 'feature', priority: 'high', status: 'progress' },
+            { id: 5, title: 'Found this awesome app', tag: 'feature', priority: 'high', status: 'done' },
+            { id: 6, title: 'Accepted that lists help', tag: 'docs', priority: 'medium', status: 'done' }
           ];
-          state.tasks = [];
-          state.notes = '';
+          state.tasks = [
+            { id: 1, text: 'Take a break (very important)', completed: false },
+            { id: 2, text: 'Celebrate small wins', completed: true },
+            { id: 3, text: 'Stay hydrated', completed: false }
+          ];
+          state.notes = '<b>Welcome!</b>\n\nThis is your space for:\n- <mark>Quick thoughts</mark>\n- <i>Random ideas</i>\n- <u>Important reminders</u>\n\nTip: Select text to format it!';
         }
       } catch (e) {
         console.error('Failed to load state:', e);
