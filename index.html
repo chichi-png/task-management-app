@@ -9,14 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Playfair+Display:wght@400;700&family=Caveat:wght@400;700&family=Poppins:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    @font-face {
-      font-family: 'Bazooka';
-      src: url('https://fonts.cdnfonts.com/s/29190/Bazooka.woff') format('woff');
-      font-weight: normal;
-      font-style: normal;
-    }
-  </style>
-  <style>
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -38,7 +30,7 @@
       --success: #81b29a;
       --success-dim: rgba(129, 178, 154, 0.15);
       --warning: #f2cc8f;
-      --main-font: 'Bazooka', 'Comic Sans MS', cursive;
+      --main-font: 'Poppins', sans-serif;
       --serif: 'Instrument Serif', serif;
       --radius-sm: 4px;
       --radius-md: 8px;
@@ -3004,13 +2996,90 @@
     }
 
     @media (max-width: 768px) {
+      .header {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .header h1 {
+        font-size: 1.1rem;
+      }
+
+      .search-container {
+        order: 3;
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      .header-actions {
+        gap: 4px;
+      }
+
+      .header-actions button {
+        padding: 6px 8px;
+        font-size: 0.75rem;
+      }
+
+      .stats-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px;
+      }
+
+      .stat-item {
+        min-width: calc(50% - 8px);
+        padding: 8px;
+      }
+
       .kanban {
         grid-template-columns: 1fr;
         overflow-x: auto;
+        gap: 12px;
+        padding: 12px;
+      }
+
+      .column {
+        min-height: auto;
       }
 
       .sidebar {
         flex-direction: column;
+      }
+
+      .panel {
+        padding: 12px;
+      }
+
+      .quick-tasks, .notes-panel {
+        max-height: 200px;
+      }
+
+      .theme-picker {
+        top: auto;
+        bottom: 60px;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+      }
+
+      .archive-panel {
+        width: 100%;
+        max-width: 100%;
+        height: 80vh;
+      }
+
+      .welcome-modal {
+        padding: 24px 16px;
+        margin: 16px;
+      }
+
+      .welcome-title {
+        font-size: 1.5rem;
+      }
+
+      .pomodoro-widget {
+        bottom: 70px;
+        right: 12px;
       }
     }
 
@@ -3434,7 +3503,6 @@
           <div class="toolbar-row">
             <span class="toolbar-label">Font</span>
             <select class="font-select" id="fontSelect">
-              <option value="Bazooka">Bazooka</option>
               <option value="Poppins">Poppins</option>
               <option value="Space Mono">Space Mono</option>
               <option value="JetBrains Mono">JetBrains Mono</option>
