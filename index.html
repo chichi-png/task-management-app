@@ -3018,9 +3018,129 @@
     .hidden {
       display: none !important;
     }
+
+    /* Welcome Modal */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .welcome-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .welcome-modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .welcome-overlay.visible .welcome-modal {
+      transform: scale(1);
+    }
+
+    .welcome-emoji {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .welcome-title {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .welcome-text {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .welcome-features {
+      text-align: left;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .welcome-feature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .welcome-feature-icon {
+      font-size: 1.1rem;
+    }
+
+    .welcome-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: var(--radius-md);
+      font-family: var(--main-font);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .welcome-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(224, 122, 95, 0.3);
+    }
   </style>
 </head>
 <body>
+  <!-- Welcome Modal for First-Time Visitors -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-modal">
+      <div class="welcome-emoji">👋</div>
+      <h2 class="welcome-title">Welcome to TaskFlow!</h2>
+      <p class="welcome-text">Your personal task management board. Organize your work, track progress, and stay productive.</p>
+      <div class="welcome-features">
+        <div class="welcome-feature">
+          <span class="welcome-feature-icon">📋</span>
+          <span>Drag and drop cards between columns</span>
+        </div>
+        <div class="welcome-feature">
+          <span class="welcome-feature-icon">🎨</span>
+          <span>Customize themes and colors</span>
+        </div>
+        <div class="welcome-feature">
+          <span class="welcome-feature-icon">🍅</span>
+          <span>Built-in Pomodoro timer</span>
+        </div>
+        <div class="welcome-feature">
+          <span class="welcome-feature-icon">💾</span>
+          <span>Auto-saves to your browser</span>
+        </div>
+      </div>
+      <button class="welcome-btn" id="welcomeClose">Get Started</button>
+    </div>
+  </div>
+
   <!-- Keyboard Shortcuts Overlay -->
   <div class="shortcuts-overlay" id="shortcutsOverlay">
     <div class="shortcuts-modal">
@@ -5766,6 +5886,33 @@
       }, 3000);
     }
 
+    // Welcome modal for first-time visitors
+    function initWelcome() {
+      const hasVisited = localStorage.getItem('task-app-welcomed');
+      if (!hasVisited) {
+        const overlay = document.getElementById('welcomeOverlay');
+        const closeBtn = document.getElementById('welcomeClose');
+
+        // Show welcome modal after a short delay
+        setTimeout(() => {
+          overlay.classList.add('visible');
+        }, 500);
+
+        closeBtn.addEventListener('click', () => {
+          overlay.classList.remove('visible');
+          localStorage.setItem('task-app-welcomed', 'true');
+        });
+
+        // Close on overlay click
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) {
+            overlay.classList.remove('visible');
+            localStorage.setItem('task-app-welcomed', 'true');
+          }
+        });
+      }
+    }
+
     // Initialize
     function init() {
       loadState();
@@ -5780,6 +5927,7 @@
       initArchive();
       initTemplates();
       initDataActions();
+      initWelcome();
 
       // Request notification permission for Pomodoro
       if ('Notification' in window && Notification.permission === 'default') {
